@@ -1,5 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="AggregateValidation" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uasa="clr-namespace:UiPath.Activities.System.Arrays;assembly=UiPath.System.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="in_R16Code" Type="InArgument(x:String)" />
     <x:Property Name="out_Outcome" Type="OutArgument(x:String)" />
     <x:Property Name="out_ReasonCodes" Type="OutArgument(scg:List(x:String))" />
     <x:Property Name="in_R09Code" Type="InArgument(x:String)" />
@@ -91,9 +92,11 @@
       <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AggregateValidation" sap:VirtualizedContainerService.HintSize="803.4000000000001,1945.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="AggregateValidation" sap:VirtualizedContainerService.HintSize="803.4000000000001,2161.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:HashSet(x:String)" Name="rejectedSet">
         <Variable.Default>
@@ -111,7 +114,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <If DisplayName="pica B-R01?" sap:VirtualizedContainerService.HintSize="710.4,1334.4" sap2010:WorkflowViewState.IdRef="If_1">
+    <If DisplayName="pica B-R01?" sap:VirtualizedContainerService.HintSize="710.4,1550.4" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
           <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">!string.IsNullOrEmpty(in_R01Code)</CSharpValue>
@@ -144,7 +147,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="daca nu a picat, continua cu restul regulilor" sap:VirtualizedContainerService.HintSize="710.4,1148.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="daca nu a picat, continua cu restul regulilor" sap:VirtualizedContainerService.HintSize="710.4,1364.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -414,6 +417,48 @@
                 </uasa:AppendItemToList>
               </Sequence>
             </If.Then>
+          </If>
+          <If DisplayName="pica B-R16?" sap:VirtualizedContainerService.HintSize="680,216" sap2010:WorkflowViewState.IdRef="If_11">
+            <If.Condition>
+              <InArgument x:TypeArguments="x:Boolean">
+                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_35">string.IsNullOrEmpty(in_R02Code) &amp;&amp; (in_R04Codes == null || in_R04Codes.Count == 0) &amp;&amp; string.IsNullOrEmpty(in_R06Code) &amp;&amp; !string.IsNullOrEmpty(in_R16Code)</CSharpValue>
+              </InArgument>
+            </If.Condition>
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="680,96" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uasa:AppendItemToList x:TypeArguments="x:String" ItemIndex="{x:Null}" DisplayName="Append Item to List" sap:VirtualizedContainerService.HintSize="649.6,48" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_9">
+                  <uasa:AppendItemToList.ItemToAppend>
+                    <InArgument x:TypeArguments="x:String">
+                      <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_37">in_R16Code</CSharpValue>
+                    </InArgument>
+                  </uasa:AppendItemToList.ItemToAppend>
+                  <uasa:AppendItemToList.List>
+                    <InArgument x:TypeArguments="scg:IList(x:String)">
+                      <CSharpValue x:TypeArguments="scg:IList(x:String)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_36">codes</CSharpValue>
+                    </InArgument>
+                  </uasa:AppendItemToList.List>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uasa:AppendItemToList>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="649.6,24" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
           </If>
         </Sequence>
       </If.Else>
