@@ -24,7 +24,7 @@ This RPA solution (UiPath) automates the validation, approval, provisioning, and
 1. Open project.json in UiPath Studio.
 2. Verify in Project -> Dependencies that all packages are restored without errors.
 3. Open Main.xaml and verify the default values for in_BaseUrl (or pass them via Orchestrator / command line).
-4. Click Run File / Run (F5 / Ctrl+F5).
+4. Run this command in Studio (terminal) - python bpa_runner.py --project B --suite public --manual. This command will show the BASE_URL, which you will pass it as a default value for in_BaseUrl. After that, press ENTER.
 5. Execution Output:
    - The robot fetches reference catalogs (/config, /departments, /roles, /access-packages, /trainings, /employees, /holidays) and the list of requests.
    - Each request is processed individually via ProcessRequest.xaml.
